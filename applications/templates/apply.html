@@ -1,0 +1,56 @@
+{% extends 'base.html' %} {% block content %}
+
+<div class="col-md-8 offset-md-2">
+  <div class="card shadow-lg border-0">
+    <div class="card-body">
+      <h3 class="text-center mb-4">Application Form - Step 1</h3>
+
+      <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <label>Advt No</label>
+            <input type="text" name="advt_no" class="form-control" />
+          </div>
+
+          <div class="col-md-4 mb-3">
+            <label>Post Name</label>
+            <input type="text" name="post_name" class="form-control" />
+          </div>
+
+          <div class="col-md-4 mb-3">
+            <label>Project Name</label>
+            <input type="text" name="project_name" class="form-control" />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label>Applicant Name</label>
+            <input type="text" name="applicant_name" class="form-control" />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label>Gender</label><br />
+            <input type="radio" name="sex" value="Male" /> Male
+            <input type="radio" name="sex" value="Female" /> Female
+            <input type="radio" name="sex" value="Other" /> Other
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label>DOB</label>
+            <input type="date" name="dob" class="form-control" />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label>Age</label>
+            <input type="text" name="age" class="form-control" />
+          </div>
+        </div>
+
+        <button class="btn btn-primary w-100">Next →</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

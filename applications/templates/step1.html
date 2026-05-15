@@ -1,0 +1,510 @@
+{% extends 'base.html' %} {% block content %}
+
+<style>
+  body {
+    background: #f4f7fb;
+  }
+
+  .main-card {
+    background: white;
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.06);
+    border: none;
+  }
+
+  .section-box {
+    border: 1px solid #e9ecef;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 30px;
+    background: #fcfcfc;
+  }
+
+  .section-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #0d6efd;
+    margin-bottom: 25px;
+  }
+
+  .form-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+
+  .form-row label {
+    width: 240px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0;
+  }
+
+  .form-row .form-control,
+  .form-row textarea {
+    border-radius: 12px;
+    padding: 12px 15px;
+    border: 1px solid #dcdcdc;
+  }
+
+  .form-row .form-control:focus,
+  .form-row textarea:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.15);
+  }
+
+  .radio-group {
+    display: flex;
+    gap: 20px;
+  }
+
+  .submit-btn {
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .job-alert {
+    border-radius: 12px;
+    padding: 15px 20px;
+    font-size: 16px;
+  }
+</style>
+
+<div class="container mt-4">
+  <div class="col-md-12 col-lg-10 mx-auto">
+    <div class="main-card">
+      <div class="card-body p-4">
+        <div class="alert alert-info mb-4">
+          <strong>Applying for:</strong> {{ job.title }}
+        </div>
+        <h3 class="mb-4 text-center fw-bold">Application Form - Step 1</h3>
+
+        <!-- Progress -->
+        <div class="progress mb-4" style="height: 8px">
+          <div class="progress-bar bg-primary" style="width: 33%"></div>
+        </div>
+
+        <form method="POST">
+          {% csrf_token %}
+
+          <div class="row">
+            <div class="section-box">
+              <!-- Advt No -->
+              <div class="form-row">
+                <label class="form-label">Advt. No</label>
+                <input
+                  type="text"
+                  name="advt_no"
+                  value="{{ basic.advt_no|default:'' }}"
+                  class="form-control"
+                  placeholder="Enter Advertisement No"
+                />
+              </div>
+
+              <!-- Post -->
+              <div class="form-row">
+                <label class="form-label">Post Name</label>
+                <input
+                  type="text"
+                  name="post_name"
+                  value="{{ basic.post_name|default:'' }}"
+                  class="form-control"
+                  placeholder="Enter Post Name"
+                />
+              </div>
+
+              <!-- Project -->
+              <div class="form-row">
+                <label class="form-label">Project Name</label>
+                <input
+                  type="text"
+                  name="project_name"
+                  value="{{ basic.project_name|default:'' }}"
+                  class="form-control"
+                  placeholder="Enter Project Name"
+                />
+              </div>
+
+              <!-- Applicant -->
+              <div class="form-row">
+                <label class="form-label">Applicant Name</label>
+                <input
+                  type="text"
+                  name="applicant_name"
+                  value="{{ basic.applicant_name|default:'' }}"
+                  class="form-control"
+                  placeholder="Full Name"
+                />
+              </div>
+            </div>
+
+
+            <div class="section-box">
+              <!-- Gender -->
+              <div class="form-row">
+                                  <label class="form-label d<div class="form-row">
+
+                      <label>Gender</label>
+
+                      <div class="radio-group">
+
+                          <div class="form-check">
+                              <input class="form-check-input"
+                                    type="radio"
+                                    name="sex"
+                                    value="Male">
+
+                              <label class="form-check-label">
+                                  Male
+                              </label>
+                          </div>
+
+                          <div class="form-check">
+                              <input class="form-check-input"
+                                    type="radio"
+                                    name="sex"
+                                    value="Female">
+
+                              <label class="form-check-label">
+                                  Female
+                              </label>
+                          </div>
+
+                          <div class="form-check">
+                              <input class="form-check-input"
+                                    type="radio"
+                                    name="sex"
+                                    value="Other">
+
+                              <label class="form-check-label">
+                                  Other
+                              </label>
+                          </div>
+
+                      </div>
+
+                  </div>
+
+              <!-- Marital -->
+              <div class="form-row">
+                <label class="form-label d-block">Marital Status</label>
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="radio"
+                    name="marital_status"
+                    value="Single"
+                    {%
+                    if
+                    basic.marital_status=""
+                    ="Single"
+                    %}checked{%
+                    endif
+                    %}
+                  />
+                  <label class="form-check-label">Single</label>
+                </div>
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="radio"
+                    name="marital_status"
+                    value="Married"
+                    {%
+                    if
+                    basic.marital_status=""
+                    ="Married"
+                    %}checked{%
+                    endif
+                    %}
+                  />
+                  <label class="form-check-label">Married</label>
+                </div>
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="radio"
+                    name="marital_status"
+                    value="Divorced"
+                    {%
+                    if
+                    basic.marital_status=""
+                    ="Divorced"
+                    %}checked{%
+                    endif
+                    %}
+                  />
+                  <label class="form-check-label">Divorced/Widow</label>
+                </div>
+              </div>
+
+              <!-- DOB -->
+              <div class="form-row">
+                <label class="form-label">Date of Birth</label>
+                <input
+                  type="date"
+                  name="dob"
+                  id="dob"
+                  value="{{ basic.dob|date:'Y-m-d' }}"
+                  class="form-control"
+                />
+              </div>
+
+              <!-- Age -->
+              <div class="form-row">
+                <label class="form-label">Age</label>
+                <input
+                  type="text"
+                  name="age"
+                  id="age"
+                  value="{{ basic.age|default:'' }}"
+                  class="form-control"
+                  placeholder="Age"
+                />
+              </div>
+
+              <!-- Father -->
+              <div class="form-row">
+                <label class="form-label">Father's Name</label>
+                <input
+                  type="text"
+                  name="father_name"
+                  value="{{ basic.father_name|default:'' }}"
+                  class="form-control"
+                />
+              </div>
+
+              <!-- Spouse -->
+              <div class="form-row">
+                <label class="form-label">Spouse Name</label>
+                <input
+                  type="text"
+                  name="spouse_name"
+                  value="{{ basic.spouse_name|default:'' }}"
+                  class="form-control"
+                />
+              </div>
+            </div>
+
+            <!-- Address -->
+            <div class="section-box">
+              <h4 class="section-title">Address Information</h4>
+
+              <div class="form-row">
+                <label>Present Address</label>
+
+                <textarea
+                    id="present_address"
+                    name="present_address"
+                    rows="3"
+                    class="form-control">{{ basic.present_address|default:'' }}</textarea>
+              </div>
+
+              <div class="form-row">
+                <label></label>
+
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="sameAddress"
+                  />
+
+                  <label class="form-check-label">
+                    Permanent address same as present
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label>Permanent Address</label>
+
+                <textarea
+                    id="permanent_address"
+                    name="permanent_address"
+                    rows="3"
+                    class="form-control">{{ basic.permanent_address|default:'' }}</textarea>
+              </div>
+
+              <!-- pin code -->
+               <div class="form-row">
+                    <label class="form-label">Pin Code</label>
+                  <input
+                    type="text"
+                    name="pin_code"
+                    value="{{ basic.pin_code|default:'' }}"
+                    class="form-control"
+                  />
+               </div>
+
+               
+              <script>
+                const checkbox = document.getElementById("sameAddress");
+
+                const present = document.getElementById("present_address");
+
+                const permanent = document.getElementById("permanent_address");
+
+                checkbox.addEventListener("change", function () {
+                  if (this.checked) {
+                    permanent.value = present.value;
+                  } else {
+                    permanent.value = "";
+                  }
+                });
+
+                present.addEventListener("input", function () {
+                  if (checkbox.checked) {
+                    permanent.value = present.value;
+                  }
+                });
+              </script>
+            </div>
+
+            <!-- Contact -->
+            <div class="section-box">
+              <h4 class="section-title">Contact Information</h4>
+
+              <div class="form-row">
+                <label>Email</label>
+
+                <input
+                      type="email"
+                      name="email"
+                      value="{{ user.email }}"
+                      class="form-control"
+                      readonly
+                  />
+              </div>
+
+              <div class="form-row">
+                <label>Mobile Number</label>
+
+                <input type="text" name="mobile_number" class="form-control" />
+              </div>
+            </div>
+
+           
+
+           
+
+            <!-- Category -->
+             <div class="section-box">
+
+               <!-- Nation -->
+            <div class="form-row">
+              <label class="form-label">Nationality</label>
+              <input
+                type="text"
+                name="nation"
+                value="{{ basic.nation|default:'' }}"
+                class="form-control"
+              />
+            </div>
+                 <div class="form-row">
+
+
+                <!-- category -->
+              <label class="form-label d-block">Category</label>
+              <div class="form-check">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="category"
+                  value="gen"
+                  {%
+                  if
+                  basic.category=""
+                  ="gen"
+                  %}checked{%
+                  endif
+                  %}
+                />
+                <label class="form-check-label">General</label>
+              </div>
+              <div class="form-check">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="category"
+                  value="sc"
+                  {%
+                  if
+                  basic.category=""
+                  ="sc"
+                  %}checked{%
+                  endif
+                  %}
+                />
+                <label class="form-check-label">SC</label>
+              </div>
+              <div class="form-check">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="category"
+                  value="st"
+                  {%
+                  if
+                  basic.category=""
+                  ="st"
+                  %}checked{%
+                  endif
+                  %}
+                />
+                <label class="form-check-label">ST</label>
+              </div>
+              <div class="form-check">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="category"
+                  value="obc"
+                  {%
+                  if
+                  basic.category=""
+                  ="obc"
+                  %}checked{%
+                  endif
+                  %}
+                />
+                <label class="form-check-label">OBC</label>
+              </div>
+                 </div>
+             </div>
+              
+            
+          </div>
+
+          <button class="btn btn-primary w-100 submit-btn">
+            Save & Continue →
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- age logic -->
+<script>
+  document.getElementById("dob").addEventListener("change", function () {
+    let dob = new Date(this.value);
+    let today = new Date();
+
+    let age = today.getFullYear() - dob.getFullYear();
+
+    let monthDiff = today.getMonth() - dob.getMonth();
+
+    // adjust age if birthday not yet passed
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
+      age--;
+    }
+
+    document.getElementById("age").value = age;
+  });
+</script>
+
+{% endblock %}

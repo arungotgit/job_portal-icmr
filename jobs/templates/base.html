@@ -1,0 +1,139 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Job Portal</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}" />
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+      <div class="container">
+        <!-- Logo -->
+        <a class="navbar-brand fw-bold" href="/">JobPortal</a>
+
+        <!-- Toggle -->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarContent"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <!-- Left Links -->
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="/">Home</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#">About</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#">Contact</a>
+            </li>
+
+            <li class="nav-item">
+              <div class="dropdown">
+                <a
+                  class="btn btn-dark dropdown-toggle text-white border-0"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                >
+                  Jobs
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li>
+                    <a class="dropdown-item" href="{% url 'job_list' %}">
+                      Available Posts
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+
+          <!-- Right Side -->
+          <div class="d-flex align-items-center">
+            {% if user.is_authenticated %}
+
+            <!-- Dropdown -->
+            <div class="dropdown">
+              <a
+                class="btn btn-dark dropdown-toggle text-white border-0"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+              >
+                Hello, <span class="fw-bold text-capitalize">{{ user.username }}</span>
+              </a>
+
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                  <a class="dropdown-item" href="#"> 📄 My Applications </a>
+                </li>
+
+                <li>
+                  <a class="dropdown-item" href="#"> 👤 Profile </a>
+                </li>
+
+                <li><hr class="dropdown-divider" /></li>
+
+                <li>
+                  <form action="{% url 'logout' %}" method="POST">
+                    {% csrf_token %}
+                    <button type="submit" class="dropdown-item text-danger">
+                      🚪 Logout
+                    </button>
+                  </form>
+                </li>
+              </ul>
+            </div>
+
+            {% else %}
+
+            <!-- Guest -->
+            <a href="{% url 'login' %}" class="btn btn-success btn-sm me-2"
+              >Login</a
+            >
+            <a href="{% url 'register' %}" class="btn btn-primary btn-sm"
+              >Register</a
+            >
+
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mt-3">
+
+    {% if messages %}
+        {% for message in messages %}
+
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show"
+                 role="alert">
+
+                {{ message }}
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert">
+                </button>
+
+            </div>
+
+        {% endfor %}
+    {% endif %}
+
+</div>
+
+    <div class="container mt-4">{% block content %} {% endblock %}</div>
+  </body>
+</html>

@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+
+<style>
+    /* .card .card-body {
+    
+    -webkit-box-reflect: below 10px 
+    linear-gradient(
+      transparent, rgba(0,0,0,0.4)
+    );
+  } */
+</style>
+<h2 class="mb-4">Available Jobs</h2>
+<div class="accordion" id="jobAccordion">
+
+    {% for job in jobs %}
+
+    <div class="accordion-item mb-3 border-0 shadow rounded-4 overflow-hidden">
+
+        <!-- HEADER -->
+        <h2 class="accordion-header" id="heading{{ job.id }}">
+
+            <button class="accordion-button collapsed fw-bold"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#collapse{{ job.id }}">
+
+                {{ job.title }}
+            </button>
+
+        </h2>
+
+        <!-- BODY -->
+        <div id="collapse{{ job.id }}"
+             class="accordion-collapse collapse"
+             data-bs-parent="#jobAccordion">
+
+            <div class="accordion-body">
+
+                <p class="text-muted">
+                    {{ job.description|truncatewords:25 }}
+                </p>
+
+                <p>
+                    📍 <strong>Location:</strong> {{ job.location }}
+                </p>
+
+                {% if job.doc_attachment %}
+                    <a href="{{ job.doc_attachment.url }}"
+                       target="_blank"
+                       class="btn btn-outline-secondary btn-sm mb-3">
+
+                        Download Document
+                    </a>
+                {% endif %}
+
+                <!-- Buttons -->
+                <div class="d-flex gap-2">
+
+                    {% if user.is_authenticated %}
+
+                        {% if job.id in applied_job_ids %}
+
+                            <button class="btn btn-secondary" disabled>
+                                Already Applied
+                            </button>
+
+                        {% else %}
+
+                            <a href="{% url 'start_application' job.id %}"
+                               class="btn btn-primary">
+
+                                Apply
+                            </a>
+
+                        {% endif %}
+
+                    {% else %}
+
+                        <a href="{% url 'login' %}?next={% url 'start_application' job.id %}"
+                           class="btn btn-warning">
+
+                            Login to Apply
+                        </a>
+
+                    {% endif %}
+
+                    <!-- CANCEL -->
+                    <button class="btn btn-danger"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#collapse{{ job.id }}">
+
+                        Cancel
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

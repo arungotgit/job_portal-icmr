@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+.register-card{
+    max-width:500px;
+    margin:auto;
+    background:white;
+    padding:14px;
+    border-radius:20px;
+    box-shadow:0 10px 35px rgba(0,0,0,0.08);
+}
+
+.form-control{
+    border-radius:12px;
+    /* padding:12px 15px; */
+}
+
+.register-btn{
+    border-radius:12px;
+    padding:12px;
+    font-weight:600;
+}
+
+body{
+    background:#f4f7fb;
+}
+.captcha{
+    margin-bottom:10px;
+}
+
+#id_captcha_1{
+    width:100%;
+    border-radius:12px;
+    border:1px solid #dcdcdc;
+    padding:10px 15px;
+}
+
+</style>
+
+<div class="container mt-5">
+
+    <div class="register-card">
+
+        <h3 class="text-center fw-bold mb-4">
+            Create Account
+        </h3>
+
+        {% if error %}
+
+        <div class="alert alert-danger">
+            {{ error }}
+        </div>
+
+        {% endif %}
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <!-- Username -->
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Username
+                </label>
+
+                <input type="text"
+                       name="username"
+                       class="form-control"
+                       required>
+
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Email
+                </label>
+
+                <input type="email"
+                       name="email"
+                       class="form-control"
+                       required>
+
+            </div>
+
+            <!-- Mobile -->
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Mobile Number
+                </label>
+
+                <input type="text"
+                       name="mobile_number"
+                       class="form-control"
+                       required>
+
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Password
+                </label>
+
+                <input type="password"
+                       name="password1"
+                       class="form-control"
+                       required>
+
+            </div>
+
+            <!-- Confirm -->
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Confirm Password
+                </label>
+
+                <input type="password"
+                       name="password2"
+                       class="form-control"
+                       required>
+
+            </div>
+            <!-- CAPTCHA -->
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Enter Captcha
+                </label>
+
+                {{ captcha_form.captcha }}
+
+            </div>
+
+            <button class="btn btn-primary w-100 register-btn">
+                Register
+            </button>
+            <div class="">
+                 <p>
+                Already have a account?
+                <a href="{% url 'login' %}">Click to login</a>
+            </p>
+            </div>
+           
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

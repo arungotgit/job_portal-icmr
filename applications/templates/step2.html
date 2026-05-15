@@ -1,0 +1,531 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+
+
+<style>
+
+body{
+    background:#f4f7fb;
+}
+
+/* MAIN CARD */
+.main-card{
+    background:#fff;
+    border-radius:22px;
+    padding:35px;
+    box-shadow:0 10px 35px rgba(0,0,0,0.06);
+}
+
+/* SECTION */
+.section-box{
+    border:1px solid #e9ecef;
+    border-radius:18px;
+    padding:25px;
+    margin-bottom:28px;
+    background:#fcfcfc;
+}
+
+/* TITLES */
+.section-title{
+    font-size:22px;
+    font-weight:700;
+    color:#0d6efd;
+    margin-bottom:22px;
+}
+
+/* INPUTS */
+.form-control,
+textarea{
+    border-radius:12px !important;
+    border:1px solid #dcdcdc !important;
+    padding:12px 15px !important;
+}
+
+.form-control:focus,
+textarea:focus{
+    border-color:#0d6efd !important;
+    box-shadow:0 0 0 0.15rem rgba(13,110,253,.15) !important;
+}
+
+/* TABLE */
+.table{
+    background:white;
+    border-radius:16px;
+    overflow:hidden;
+}
+
+.table thead{
+    background:#0d6efd;
+    color:white;
+}
+
+.table th,
+.table td{
+    vertical-align:middle;
+    white-space:nowrap;
+}
+
+/* BUTTONS */
+.submit-btn{
+    border-radius:14px;
+    padding:14px;
+    font-size:18px;
+    font-weight:600;
+}
+
+.add-btn{
+    border-radius:10px;
+    font-weight:600;
+}
+
+/* CHECKBOX */
+.form-check-input{
+    transform:scale(1.1);
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+    .main-card{
+        padding:20px;
+    }
+
+    .section-box{
+        padding:18px;
+    }
+
+    .section-title{
+        font-size:18px;
+    }
+
+    .table{
+        font-size:13px;
+    }
+
+    .submit-btn{
+        font-size:16px;
+    }
+
+}
+
+</style>
+
+<div class="container mt-4 mb-5">
+
+    <div class="col-12">
+
+        <div class="main-card">
+
+            <div class="alert alert-info rounded-4 mb-4">
+                <strong>Applying for:</strong> {{ application.job.title }}
+            </div>
+
+            <h3 class="text-center fw-bold mb-3">
+                Final Step - Complete Your Application
+            </h3>
+
+            <!-- Progress -->
+            <div class="progress mb-4" style="height: 8px;">
+                <div class="progress-bar bg-success" style="width: 100%;"></div>
+            </div>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <!-- EDUCATION -->
+                <div class="section-box">
+
+                    <h4 class="section-title">
+                        Education Qualification
+                    </h4>
+
+                    <div class="table-responsive">
+
+                        <table class="table table-bordered align-middle text-center">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Qualification</th>
+                                    <th>Institute</th>
+                                    <th>Year</th>
+                                    <th>% / Grade</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                {% for q in qualifications %}
+
+                                <tr>
+
+                                    <td>
+                                        <strong>{{ q }}</strong>
+                                    </td>
+
+                                    <td>
+                                        <input type="text"
+                                               name="edu_institute_{{ forloop.counter }}"
+                                               class="form-control">
+                                    </td>
+
+                                    <td>
+                                        <input type="text"
+                                               name="edu_year_{{ forloop.counter }}"
+                                               class="form-control">
+                                    </td>
+
+                                    <td>
+                                        <input type="text"
+                                               name="edu_marks_{{ forloop.counter }}"
+                                               class="form-control">
+                                    </td>
+
+                                </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- CURRENT ACTIVITIES -->
+                <div class="section-box">
+
+                    <h4 class="section-title">
+                        Current Activities
+                    </h4>
+
+                    <textarea name="current_activities"
+                              class="form-control"
+                              rows="3"></textarea>
+
+                </div>
+
+                <!-- EXPERIENCE -->
+                <div class="section-box">
+
+                    <h4 class="section-title">
+                        Experience
+                    </h4>
+
+                    <div class="table-responsive">
+
+                        <table class="table table-bordered"
+                               id="experienceTable">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Organization</th>
+                                    <th>Status</th>
+                                    <th>Post</th>
+                                    <th>Type</th>
+                                    <th>From</th>
+                                    <th>To</th>
+                                    <th>Pay</th>
+                                    <th>Work</th>
+                                    <th>Action</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+
+                                    <td>
+                                        <input name="org[]" class="form-control">
+                                    </td>
+
+                                    <td>
+                                        <input name="status[]" class="form-control">
+                                    </td>
+
+                                    <td>
+                                        <input name="post[]" class="form-control">
+                                    </td>
+
+                                    <td>
+                                        <input name="type[]" class="form-control">
+                                    </td>
+
+                                    <td>
+                                        <input type="date"
+                                               name="from[]"
+                                               class="form-control">
+                                    </td>
+
+                                    <td>
+                                        <input type="date"
+                                               name="to[]"
+                                               class="form-control">
+                                    </td>
+
+                                    <td>
+                                        <input name="pay[]" class="form-control">
+                                    </td>
+
+                                    <td>
+                                        <input name="work[]" class="form-control">
+                                    </td>
+
+                                    <td>
+                                        <button type="button"
+                                                class="btn btn-danger btn-sm"
+                                                onclick="removeRow(this)">
+
+                                            X
+                                        </button>
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <button type="button"
+                            class="btn btn-outline-primary btn-sm add-btn"
+                            onclick="addRow()">
+
+                        + Add Row
+                    </button>
+
+                </div>
+
+                <!-- SOFTWARE -->
+                <div class="section-box">
+
+                    <h4 class="section-title">
+                        Statistical Software Knowledge
+                    </h4>
+
+                    <textarea name="software"
+                              class="form-control"
+                              rows="3"></textarea>
+
+                </div>
+
+                <!-- PUBLICATIONS -->
+                <div class="section-box">
+
+                    <h4 class="section-title">
+                        Publications
+                    </h4>
+
+                    <textarea name="publications"
+                              class="form-control"
+                              rows="3"></textarea>
+
+                </div>
+
+                <!-- REFEREES -->
+                <div class="section-box">
+
+                    <h4 class="section-title">
+                        Referees
+                    </h4>
+
+                    <div class="row g-4">
+
+                        <div class="col-md-6">
+
+                            <input name="ref_name_1"
+                                   class="form-control mb-3"
+                                   placeholder="Referee 1 Name">
+
+                            <textarea name="ref_address_1"
+                                      class="form-control"
+                                      rows="4"
+                                      placeholder="Address"></textarea>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <input name="ref_name_2"
+                                   class="form-control mb-3"
+                                   placeholder="Referee 2 Name">
+
+                            <textarea name="ref_address_2"
+                                      class="form-control"
+                                      rows="4"
+                                      placeholder="Address"></textarea>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- OTHER INFO -->
+                <div class="section-box">
+
+                    <h4 class="section-title">
+                        Any Other Information
+                    </h4>
+
+                    <textarea name="other_info"
+                              class="form-control"
+                              rows="3"></textarea>
+
+                </div>
+
+                <!-- CERTIFICATES -->
+                <div class="section-box">
+
+                    <h4 class="section-title">
+                        Certificates Checklist
+                    </h4>
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+
+                            <div class="form-check">
+                                <input class="form-check-input"
+                                       type="checkbox"
+                                       name="cert[]"
+                                       value="age">
+
+                                <label class="form-check-label">
+                                    Age Certificate
+                                </label>
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <div class="form-check">
+                                <input class="form-check-input"
+                                       type="checkbox"
+                                       name="cert[]"
+                                       value="degree">
+
+                                <label class="form-check-label">
+                                    Degree / Diploma
+                                </label>
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <div class="form-check">
+                                <input class="form-check-input"
+                                       type="checkbox"
+                                       name="cert[]"
+                                       value="experience">
+
+                                <label class="form-check-label">
+                                    Experience Certificate
+                                </label>
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <div class="form-check">
+                                <input class="form-check-input"
+                                       type="checkbox"
+                                       name="cert[]"
+                                       value="caste">
+
+                                <label class="form-check-label">
+                                    Caste Certificate
+                                </label>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- DECLARATION -->
+                <div class="section-box">
+
+                    <div class="form-check mb-4">
+
+                        <input class="form-check-input"
+                               type="checkbox"
+                               name="declaration"
+                               required>
+
+                        <label class="form-check-label">
+                            I hereby declare that all information is true.
+                        </label>
+
+                    </div>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+
+                            <input name="place"
+                                   class="form-control"
+                                   placeholder="Place">
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <input type="date"
+                                   name="date"
+                                   class="form-control">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- SUBMIT -->
+                <button class="btn btn-success w-100 submit-btn">
+                    Submit Application
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- 🔥 JS for dynamic rows -->
+<script>
+function addRow() {
+    let table = document.getElementById("experienceTable").getElementsByTagName('tbody')[0];
+    let newRow = table.rows[0].cloneNode(true);
+
+    newRow.querySelectorAll("input").forEach(input => input.value = "");
+    table.appendChild(newRow);
+}
+
+function removeRow(btn) {
+    let row = btn.closest("tr");
+    let table = document.getElementById("experienceTable");
+
+    if (table.rows.length > 2) {
+        row.remove();
+    }
+}
+</script>
+
+{% endblock %}
